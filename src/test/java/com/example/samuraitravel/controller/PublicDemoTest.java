@@ -26,6 +26,7 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
+import com.example.samuraitravel.repository.HouseRepository;
 import com.example.samuraitravel.service.StripeService;
 
 @SpringBootTest
@@ -34,14 +35,21 @@ import com.example.samuraitravel.service.StripeService;
 class PublicDemoTest {
     @Autowired MockMvc mvc;
     @Autowired ApplicationContext context;
+    @Autowired HouseRepository houses;
     @Value("${app.demo.public-password}") String password;
 
     @Test
     void sampleDataAndDemoReservationWorkWithoutPaymentOrMail() throws Exception {
         assertThat(context.getBeansOfType(StripeService.class)).isEmpty();
         assertThat(context.getBeansOfType(JavaMailSender.class)).isEmpty();
+        assertThat(houses.count()).isEqualTo(57);
+        mvc.perform(get("/")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("<title>SAMURAI Travel</title>")));
         mvc.perform(get("/houses")).andExpect(status().isOk())
-                .andExpect(content().string(containsString("海辺のテラス")));
+                .andExpect(content().string(containsString("SAMURAIの宿")));
+        mvc.perform(get("/houses/57")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("民宿 サムライ")))
+                .andExpect(content().string(containsString("/storage/house07.jpg")));
         mvc.perform(get("/login")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("member@example.test")));
 
