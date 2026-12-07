@@ -1,0 +1,11 @@
+# Optional template. Copy to config/application-local.properties to override local defaults.
+# Set credential values in environment variables before starting the app.
+spring.datasource.url=jdbc:mysql://${PORTFOLIO_DB_HOST:127.0.0.1}:${PORTFOLIO_DB_PORT:3306}/samuraitravel_portfolio_dev
+spring.datasource.username=${PORTFOLIO_DB_USER}
+spring.datasource.password=${PORTFOLIO_DB_PASSWORD}
+spring.mail.host=${PORTFOLIO_MAIL_HOST:localhost}
+spring.mail.username=${PORTFOLIO_MAIL_USER:}
+spring.mail.password=${PORTFOLIO_MAIL_PASSWORD:}
+app.mail.from=${PORTFOLIO_MAIL_FROM:}
+stripe.api-key=${PORTFOLIO_STRIPE_SECRET_KEY:}
+stripe.webhook-secret=${PORTFOLIO_STRIPE_WEBHOOK_SECRET:}
