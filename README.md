@@ -116,4 +116,6 @@ docker run --rm --memory=512m --memory-swap=512m -p 127.0.0.1:10000:10000 samura
 
 教材素材は本ポートフォリオの公開許可に基づいて掲載しています。
 
-画面では[Bootstrap](https://raw.githubusercontent.com/twbs/bootstrap/v5.3.0/LICENSE)、[Swiper](https://raw.githubusercontent.com/nolimits4web/swiper/v8.4.7/LICENSE)、[flatpickr](https://raw.githubusercontent.com/flatpickr/flatpickr/master/LICENSE.md)（MIT）と、[Noto Sans JP](https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/OFL.txt)、[Noto Serif JP](https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifjp/OFL.txt)（SIL Open Font License 1.1）を外部配信先から読み込みます。
+予約カレンダーのflatpickr 4.6.13（MIT）は、JavaScript・日本語ロケール・CSSを同梱しています。[同梱ライセンス](src/main/resources/static/vendor/flatpickr/LICENSE.md)
+
+画面では[Bootstrap](https://raw.githubusercontent.com/twbs/bootstrap/v5.3.0/LICENSE)と[Swiper](https://raw.githubusercontent.com/nolimits4web/swiper/v8.4.7/LICENSE)（MIT）、[Noto Sans JP](https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/OFL.txt)と[Noto Serif JP](https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifjp/OFL.txt)（SIL Open Font License 1.1）を外部配信先から読み込みます。

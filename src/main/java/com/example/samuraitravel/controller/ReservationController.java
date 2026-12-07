@@ -38,13 +38,15 @@ import jakarta.servlet.http.HttpSession;
 public class ReservationController {
 	private final ReservationService reservationService;
 	private final HouseService houseService;
+	private final HouseDetailsModel houseDetailsModel;
 	private final Optional<StripeService> stripeService;
 	private final boolean demo;
 	
 	public ReservationController(ReservationService reservationService, HouseService houseService,
-			Optional<StripeService> stripeService, Environment environment) {
+			HouseDetailsModel houseDetailsModel, Optional<StripeService> stripeService, Environment environment) {
 		this.reservationService=reservationService;
 		this.houseService=houseService;
+		this.houseDetailsModel = houseDetailsModel;
 		this.stripeService=stripeService;
 		this.demo = environment.matchesProfiles("demo");
 	
@@ -65,6 +67,7 @@ public class ReservationController {
 	public String input(@PathVariable(name="id")Integer id,
 			@ModelAttribute @Validated ReservationInputForm reservationInputForm,
 			BindingResult bindingResult,
+			@AuthenticationPrincipal UserDetailsImpl userDetails,
 			RedirectAttributes redirectAttributes,
 			HttpSession httpSession,
 			Model model) {
@@ -93,10 +96,7 @@ public class ReservationController {
 		}
 		
 		if(bindingResult.hasErrors()) {
-			String previousDates=reservationService.getPreviousDates(checkinDate, checkoutDate, bindingResult);
-			model.addAttribute("house",house);
-			model.addAttribute("reservationInputForm", reservationInputForm);
-			model.addAttribute("previousDates",previousDates);
+			houseDetailsModel.populate(model, house, userDetails);
 			model.addAttribute("errorMessage","予約内容に不備があります。");
 			
 			return "houses/show";

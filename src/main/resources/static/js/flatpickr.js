@@ -1,19 +1,37 @@
-let maxDate=new Date();
-maxDate=maxDate.setMonth(maxDate.getMonth()+3);
+(() => {
+    const input = document.getElementById("fromCheckinDateToCheckoutDate");
+    if (!input) {
+        return;
+    }
 
-flatpickr('#fromCheckinDateToCheckoutDate',{
-	mode: "range",
-	locale: 'ja',
-	minDate: 'today',
-	maxDate: maxDate,
-	onClose: function(selectedDates,dateStr,instance){
-		const dates=dateStr.split("から");
-		if(dates.length===2){
-			document.querySelector("input[name='checkinDate']").value=dates[0].trim();
-			document.querySelector("input[name='checkoutDate']").value=dates[1].trim();
-		}else{
-			document.querySelector("input[name='checkinDate']").value='';
-			document.querySelector("input[name='checkoutDate']").value='';
-		}
-	}
-});
+    const {checkinDate, checkoutDate} = input.form.elements;
+    const dateFormat = "Y-m-d";
+    const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+    const defaultDate = [];
+    if (isoDate.test(checkinDate.value)) {
+        defaultDate.push(checkinDate.value);
+        if (isoDate.test(checkoutDate.value) && checkoutDate.value > checkinDate.value) {
+            defaultDate.push(checkoutDate.value);
+        }
+    }
+
+    const maxDate = new Date();
+    maxDate.setMonth(maxDate.getMonth() + 3);
+
+    function syncDates(selectedDates, displayValue, picker) {
+        const [start, end] = selectedDates;
+        checkinDate.value = start ? picker.formatDate(start, dateFormat) : "";
+        checkoutDate.value = end ? picker.formatDate(end, dateFormat) : "";
+    }
+
+    window.flatpickr(input, {
+        mode: "range",
+        locale: "ja",
+        dateFormat,
+        minDate: "today",
+        maxDate,
+        defaultDate,
+        onReady: syncDates,
+        onChange: syncDates
+    });
+})();

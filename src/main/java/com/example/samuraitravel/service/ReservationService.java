@@ -1,7 +1,6 @@
 package com.example.samuraitravel.service;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Map;
 import java.util.Optional;
@@ -10,7 +9,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.validation.BindingResult;
 
 import com.example.samuraitravel.entity.House;
 import com.example.samuraitravel.entity.Reservation;
@@ -40,16 +38,6 @@ public class ReservationService {
 	}
 	public boolean isWithinCapacity(Integer numberOfPeople,Integer capacity) {
 		return numberOfPeople <= capacity;
-	}
-	public String getPreviousDates(LocalDate checkinDate,LocalDate checkoutDate,BindingResult bindingResult) {
-		if(checkinDate !=null&&checkoutDate !=null&&!bindingResult.hasFieldErrors("checkinDate")&&!bindingResult.hasFieldErrors("checkoutDate")) {
-			DateTimeFormatter dateTimeFormatter=DateTimeFormatter.ofPattern("yyyy-MM-dd");
-			String formattedCheckinDate=checkinDate.format(dateTimeFormatter);
-			String formattedCheckoutDate=checkoutDate.format(dateTimeFormatter);
-			
-			return formattedCheckinDate+"から"+formattedCheckoutDate;
-		}
-		return "";
 	}
 	public Integer calculateAmount(LocalDate checkinDate,LocalDate checkoutDate,Integer price) {
 		long numberOfNights=ChronoUnit.DAYS.between(checkinDate,checkoutDate);

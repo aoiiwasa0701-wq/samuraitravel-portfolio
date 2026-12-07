@@ -60,6 +60,16 @@ class PublicDemoTest {
         LocalDate checkin = LocalDate.now().plusDays(2);
         mvc.perform(post("/houses/1/reservations/input").session(session).with(csrf())
                 .param("checkinDate", checkin.toString())
+                .param("checkoutDate", checkin.plusDays(1).toString()))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("宿泊人数を入力してください。")))
+                .andExpect(content().string(containsString("name=\"checkinDate\" value=\"" + checkin + "\"")))
+                .andExpect(content().string(containsString("name=\"checkoutDate\" value=\"" + checkin.plusDays(1) + "\"")))
+                .andExpect(content().string(containsString("/vendor/flatpickr/flatpickr.min.css")))
+                .andExpect(content().string(containsString("/vendor/flatpickr/flatpickr.min.js")))
+                .andExpect(content().string(containsString("/vendor/flatpickr/l10n/ja.js")));
+        mvc.perform(post("/houses/1/reservations/input").session(session).with(csrf())
+                .param("checkinDate", checkin.toString())
                 .param("checkoutDate", checkin.plusDays(1).toString())
                 .param("numberOfPeople", "2"))
                 .andExpect(redirectedUrl("/reservations/confirm"));
@@ -73,6 +83,13 @@ class PublicDemoTest {
         mvc.perform(get("/reservations").session(session)).andExpect(status().isOk())
                 .andExpect(content().string(containsString(checkin.toString())));
         mvc.perform(formLogin().user("admin@example.test").password(password)).andExpect(unauthenticated());
+    }
+
+    @Test
+    void calendarAssetsAreServedWithoutCdnOrAuthentication() throws Exception {
+        for (String path : new String[]{"flatpickr.min.css", "flatpickr.min.js", "l10n/ja.js"}) {
+            mvc.perform(get("/vendor/flatpickr/" + path)).andExpect(status().isOk());
+        }
     }
 
     @Test

@@ -24,7 +24,7 @@ public class WebSecurityConfig {
             } else {
                 requests.requestMatchers("/reservations/demo").denyAll();
             }
-            requests.requestMatchers("/css/**", "/images/**", "/js/**", "/storage/**", "/", "/signup/**",
+            requests.requestMatchers("/css/**", "/images/**", "/js/**", "/storage/**", "/vendor/flatpickr/**", "/", "/signup/**",
                     "/houses", "/houses/{id}", "/stripe/webhook", "/houses/{id}/reviews").permitAll()
                     .requestMatchers("/admin/**").hasRole("ADMIN")
                     .anyRequest().authenticated();

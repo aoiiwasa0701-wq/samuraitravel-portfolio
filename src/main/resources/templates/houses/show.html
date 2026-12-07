@@ -8,7 +8,7 @@
     <div th:replace="~{fragment :: styles}"></div>
 
     <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+          th:href="@{/vendor/flatpickr/flatpickr.min.css}">
 
     <title>民宿詳細</title>
 </head>
@@ -226,8 +226,7 @@
                                                         <label for="fromCheckinDateToCheckoutDate" class="col-form-label text-md-left fw-bold">チェックイン・チェックアウト</label>
                                                         <div th:if="${#fields.hasErrors('checkinDate')}" class="text-danger small mb-2" th:errors="*{checkinDate}"></div>
                                                         <div th:if="${#fields.hasErrors('checkoutDate')}" class="text-danger small mb-2" th:errors="*{checkoutDate}"></div>
-                                                        <!-- エラー発生時、チェックイン・チェックアウト日の入力に不備がない場合は以前の入力値を表示する -->
-                                                        <input type="text" class="form-control" id="fromCheckinDateToCheckoutDate" th:value="${previousDates}" readonly>
+                                                        <input type="text" class="form-control" id="fromCheckinDateToCheckoutDate" readonly>
                                                         <input type="hidden" th:field="*{checkinDate}">
                                                         <input type="hidden" th:field="*{checkoutDate}">
                                                     </div>
@@ -410,11 +409,11 @@
 
 <div th:replace="~{fragment :: scripts}"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script defer th:src="@{/vendor/flatpickr/flatpickr.min.js}"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ja.js"></script>
+<script defer th:src="@{/vendor/flatpickr/l10n/ja.js}"></script>
 
-<script th:src="@{/js/flatpickr.js}"></script>
+<script defer th:src="@{/js/flatpickr.js}"></script>
 
 </body>
 
