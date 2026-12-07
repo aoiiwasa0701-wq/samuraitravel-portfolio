@@ -1,5 +1,6 @@
 package com.example.samuraitravel.controller;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +15,7 @@ import com.stripe.model.Event;
 import com.stripe.net.Webhook;
 
 @Controller
+@Profile("!demo")
 public class StripeWebhookController {
 	private final StripeService stripeService;
 	

@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.event.EventListener;
+import org.springframework.context.annotation.Profile;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Component;
@@ -12,6 +13,7 @@ import com.example.samuraitravel.entity.User;
 import com.example.samuraitravel.service.VerificationTokenService;
 
 @Component
+@Profile("!demo")
 public class SignupEventListener {
     private final VerificationTokenService verificationTokenService;
     private final JavaMailSender javaMailSender;

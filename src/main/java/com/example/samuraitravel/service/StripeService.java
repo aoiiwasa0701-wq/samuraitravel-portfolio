@@ -4,6 +4,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Map;
 import java.util.Optional;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -31,6 +32,7 @@ import jakarta.annotation.PostConstruct;
 import jakarta.persistence.EntityNotFoundException;
 
 @Service
+@Profile("!demo")
 public class StripeService {
 	private static final PaymentMethodType PAYMENT_METHOD_TYPE=SessionCreateParams.PaymentMethodType.CARD;
 	private static final String CURRENCY="jpy";

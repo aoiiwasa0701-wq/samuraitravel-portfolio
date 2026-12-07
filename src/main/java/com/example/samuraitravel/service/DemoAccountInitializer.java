@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
-@Profile("local & !production & !test")
+@Profile("local & !production & !test & !demo")
 @ConditionalOnProperty(name = "app.demo.enabled", havingValue = "true")
 public class DemoAccountInitializer implements ApplicationRunner {
 

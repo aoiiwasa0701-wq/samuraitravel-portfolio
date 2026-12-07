@@ -76,6 +76,29 @@ Javaコードは `src/main/java`、HTMLと静的素材は `src/main/resources`�
 
 ## ビルドとテスト
 
+### Render向けデモ
+
+`demo` プロファイルは起動時にメモリ内H2と架空のサンプルデータを初期化します。ログイン画面に公開デモ会員の認証情報を表示します。検索、お気に入り、レビュー、デモ予約、予約履歴を操作できます。
+
+デモ予約はH2に保存されます。Stripe決済、外部メール、新規会員登録、共有会員情報の編集、管理画面、H2コンソールは無効です。利用者間でデモ会員と操作結果を共有し、サーバー再起動時に初期状態へ戻ります。レビューには個人情報を入力しないでください。
+
+Java 21で実行JARを作成した後、MySQLや外部サービスの設定なしでローカル起動できます。
+
+```sh
+java -jar target/samuraitravel-0.0.1-SNAPSHOT.jar --spring.profiles.active=demo
+```
+
+Dockerが使える場合は、Renderと同じエントリーポイントでメモリ上限を設定して起動できます。
+
+```sh
+docker build -t samuraitravel-demo .
+docker run --rm --memory=512m --memory-swap=512m -p 127.0.0.1:10000:10000 samuraitravel-demo
+```
+
+ブラウザで `http://localhost:10000/login` を開きます。Renderでは Docker の Web Service と Free インスタンスを選び、必要に応じてヘルスチェックのパスに `/` を指定します。Dockerfileは `demo` プロファイルを起動し、アプリは Render の `PORT` を使います。Freeインスタンスはアイドル時に停止するため、再アクセス時の起動待ちやH2の初期化が発生します。[Render Freeの仕様](https://render.com/docs/free)
+
+### Mavenコマンド
+
 | 作業 | Windows | macOS / Linux |
 | --- | --- | --- |
 | テスト | `.\mvnw.cmd test` | `./mvnw test` |
